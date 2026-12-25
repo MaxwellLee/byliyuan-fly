@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扶摇计划 · Project FuYao · Personal eVTOL Lab</title>
+<meta name="description" content="扶摇计划：一个深圳的 eVTOL 个人学习与研发知识站——技术路线、学习资源、政策法规、动手实践、行业观察与飞行体验。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css?v=20261203-learning">
+</head>
+<body>
+
+<!-- 吸顶导航 -->
+<header id="nav">
+  <a class="brand" href="#home"><span class="brand-zh">扶摇计划</span><span class="brand-en">Project FuYao</span></a>
+  <nav id="nav-links">
+    <a href="#home" data-sec="home">启程<small>Home</small></a>
+    <a href="#learn" data-sec="learn">学理<small>Learn</small></a>
+    <a href="#build" data-sec="build">造物<small>Build</small></a>
+    <a href="#industry" data-sec="industry">观业<small>Industry</small></a>
+    <a href="#fly" data-sec="fly">飞行<small>Fly</small></a>
+  </nav>
+  <button id="nav-toggle" aria-label="菜单">☰</button>
+</header>
+
+<!-- 启程 Home -->
+<section id="home" class="hero">
+  <!-- 静态海报封面：深圳湾傍晚天际线（点击任意处进入御剑飞行） -->
+  <div class="hero-media" aria-hidden="true">
+    <img class="hero-poster" src="assets/img/shenzhen_dusk.jpg" alt="">
+  </div>
+  <a class="hero-click" href="fly/" aria-label="进入御剑飞行 · 深圳"></a>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-kicker">Personal eVTOL Lab · Shenzhen</p>
+    <h1 class="hero-title">扶摇<span class="hero-title-light">计划</span></h1>
+    <p class="hero-tag">「抟扶摇而上者九万里」—— 从一间书房开始的个人电动垂直起降飞行器（eVTOL）学习与研发实验。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#learn">开始探索</a>
+      <a class="btn btn-ghost" href="fly/">御剑飞行</a>
+    </div>
+    <p class="hero-hint">背景为深圳湾傍晚 · 点击背景仗剑起飞</p>
+  </div>
+  <div class="hero-cards reveal" id="home-cards"></div>
+</section>
+
+<!-- 学理 Learn -->
+<section id="learn" class="section">
+  <header class="sec-head reveal">
+    <h2 class="sec-title">学理</h2>
+    <p class="sec-en">LEARN · 技术路线 / 学习资源 / 政策法规</p>
+  </header>
+  <div class="tabs reveal" data-tabs="learn">
+    <button class="tab active" data-tab="routes">技术路线</button>
+    <button class="tab" data-tab="resources">学习资源</button>
+    <button class="tab" data-tab="policy">政策法规</button>
+  </div>
+  <div class="tab-panel active" data-panel="learn-routes">
+    <div class="verdict reveal" id="routes-verdict"></div>
+    <div class="route-grid" id="route-grid"></div>
+    <h3 class="sub-title reveal">电芯比能量 <small>Wh/kg · 每千克完整电芯的电能</small></h3>
+    <div class="energy-chart reveal" id="energy-chart"></div>
+    <p class="energy-context">各例采用厂商公布的测试条件。估算航程还需计入成组后的外壳、散热系统、飞行功耗及储备电量。氢与航空煤油的热值衡量燃料释放的热量，计算机载可用能量还要计入储罐、动力装置和转换损耗。</p>
+  </div>
+  <div class="tab-panel" data-panel="learn-resources">
+    <h3 class="sub-title">公开课程与自学资料 <small>学习资源核对于 <time datetime="2026-12-03">2026 年 12 月 3 日</time></small></h3>
+    <div class="card-grid" id="courses"></div>
+    <h3 class="sub-title">FAA 飞行手册 <small>可在本站分章阅读 PDF</small></h3>
+    <div id="library"></div>
+    <h3 class="sub-title">免费手册与在线读物</h3>
+    <div class="card-grid" id="free-books"></div>
+    <h3 class="sub-title">配套教材与延伸阅读</h3>
+    <div class="card-grid" id="books"></div>
+    <h3 class="sub-title">中文平台补充</h3>
+    <div class="card-grid" id="zh-media"></div>
+    <h3 class="sub-title">开源项目 <small>核心中的核心</small></h3>
+    <div class="card-grid" id="opensource"></div>
+    <h3 class="sub-title">参考设计 <small>研究别人怎么做的</small></h3>
+    <ul class="plain-list reveal" id="references"></ul>
+    <h3 class="sub-title">社区与资讯</h3>
+    <div class="card-grid" id="community"></div>
+    <h3 class="sub-title">竞赛 <small>边学边赛</small></h3>
+    <ul class="plain-list reveal" id="competitions"></ul>
+  </div>
+  <div class="tab-panel" data-panel="learn-policy">
+    <div class="timeline" id="policy-timeline"></div>
+    <div class="license-card reveal" id="license-card"></div>
+  </div>
+</section>
+
+<!-- 造物 Build -->
+<section id="build" class="section section-alt">
+  <header class="sec-head reveal">
+    <h2 class="sec-title">造物</h2>
+    <p class="sec-en">BUILD · 模拟实践 / 手工创作</p>
+  </header>
+  <div class="tabs reveal" data-tabs="build">
+    <button class="tab active" data-tab="sim">模拟实践</button>
+    <button class="tab" data-tab="craft">手工创作</button>
+  </div>
+  <div class="tab-panel active" data-panel="build-sim">
+    <div class="card-grid" id="sims"></div>
+    <h3 class="sub-title">第一年路线图</h3>
+    <div class="roadmap" id="roadmap"></div>
+    <h3 class="sub-title">第一年预算估算 <small>人民币 · 原方案</small></h3>
+    <div class="table-wrap reveal"><table class="data-table" id="budget-table"></table></div>
+    <p class="note reveal" id="budget-note"></p>
+  </div>
+  <div class="tab-panel" data-panel="build-craft">
+    <div class="craft-guide reveal" id="fpv-guide"></div>
+    <h3 class="sub-title">供应链清单 <small>深圳本地优势</small></h3>
+    <div class="card-grid" id="supply-chain"></div>
+    <h3 class="sub-title">开源飞控 <small>必读源码</small></h3>
+    <div class="card-grid" id="firmware"></div>
+  </div>
+</section>
+
+<!-- 观业 Industry -->
+<section id="industry" class="section">
+  <header class="sec-head reveal">
+    <h2 class="sec-title">观业</h2>
+    <p class="sec-en">INDUSTRY · 公司图鉴 / 失败案例馆 / 大佬名录</p>
+  </header>
+  <div class="tabs reveal" data-tabs="industry">
+    <button class="tab active" data-tab="companies">公司图鉴</button>
+    <button class="tab tab-danger" data-tab="failures">失败案例馆</button>
+    <button class="tab" data-tab="people">大佬名录</button>
+  </div>
+  <div class="tab-panel active" data-panel="industry-companies">
+    <div class="company-grid" id="companies"></div>
+  </div>
+  <div class="tab-panel" data-panel="industry-failures">
+    <div class="failures-zone" id="failures"></div>
+  </div>
+  <div class="tab-panel" data-panel="industry-people">
+    <div class="people-grid" id="people"></div>
+  </div>
+</section>
+
+<!-- 飞行 Fly -->
+<section id="fly" class="section section-alt">
+  <header class="sec-head reveal">
+    <h2 class="sec-title">飞行</h2>
+    <p class="sec-en">FLY · 展会日历 / 体验飞行 / 御剑飞行</p>
+  </header>
+  <div class="tabs reveal" data-tabs="fly">
+    <button class="tab active" data-tab="events">展会日历</button>
+    <button class="tab" data-tab="sword">御剑飞行</button>
+    <button class="tab" data-tab="exp">体验飞行</button>
+    <button class="tab" data-tab="maps">深圳三维地图</button>
+  </div>
+  <div class="tab-panel active" data-panel="fly-events">
+    <div class="card-grid" id="events"></div>
+  </div>
+  <div class="tab-panel" id="fly-sword" data-panel="fly-sword">
+    <div class="flight-actions">
+      <a href="fly/">进入飞行页</a>
+      <button type="button" id="flight-fullscreen" hidden>全屏飞行</button>
+    </div>
+    <div id="flight-stage"></div>
+    <template id="flight-player"><iframe src="fly/" title="御剑深圳三维飞行" allowfullscreen></iframe></template>
+  </div>
+  <div class="tab-panel" data-panel="fly-exp">
+    <div class="card-grid" id="experiences"></div>
+  </div>
+  <div class="tab-panel" data-panel="fly-maps">
+    <div class="card-grid">
+      <article class="info-card"><h4>3D 打卡深圳</h4><p>在莲花山、前海石和华强北等地点转动视角，看实地采集的街景。新华社与知天下 AI 于 2026 年 APEC 期间推出。</p><div class="links"><a href="https://3d.explorerglobal.cn/apec/" target="_blank" rel="noopener">游览实景</a><a href="https://h.xinhuaxmt.com/vh512/share/13373831" target="_blank" rel="noopener">新华社原文</a></div></article>
+      <article class="info-card"><h4>GTA Shenzhen</h4><p>Kin 依据开放街图的道路和建筑轮廓制作的深圳漫游游戏。用电脑按 V 切换飞行与步行，按 F 搜索地点。</p><div class="links"><a href="https://gtashenzhen.com/" target="_blank" rel="noopener">进入作者网站</a></div></article>
+    </div>
+  </div>
+  <noscript><a href="fly/">进入御剑深圳</a></noscript>
+</section>
+
+<footer id="footer">
+  <p class="foot-title">扶摇计划 <span>PROJECT FUYAO</span></p>
+  <p class="foot-note">行业资料核对至 <time datetime="2026-12-01">2026 年 12 月 1 日</time> · 机型性能以厂商公布口径为准 · 图片来源见卡片标注</p>
+  <p class="foot-note">Built with ☁ &amp; 🌿 · Hosted on GitHub Pages</p>
+</footer>
+
+<script src="data/learn.js?v=20261203-learning"></script>
+<script src="data/industry.js"></script>
+<script src="data/build-fly.js"></script>
+<script src="js/main.js?v=20261203-learning"></script>
+</body>
+</html>
